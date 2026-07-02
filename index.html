@@ -49,9 +49,45 @@
       <button type="submit">Analyze Sentiment</button>
     </form>
 
+    <h2>Batch CSV Analysis</h2>
+
+    <form method="POST" action="/batch" enctype="multipart/form-data">
+      <input type="file" name="csv_file" accept=".csv,text/csv" required />
+
+      <br />
+
+      <button type="submit">Analyze CSV</button>
+    </form>
+
     {% if result %}
 
     <div class="result">Predicted Sentiment: {{ result }}</div>
+
+    {% endif %}
+
+    {% if error %}
+
+    <div class="result">{{ error }}</div>
+
+    {% endif %}
+
+    {% if batch_total %}
+
+    <div class="result">
+      Analyzed {{ batch_total }} rows from {{ text_column }}.
+    </div>
+
+    <p>
+      {% for label, count in batch_counts.items() %}
+        {{ label }}: {{ count }}{% if not loop.last %} | {% endif %}
+      {% endfor %}
+    </p>
+
+    <ul>
+      {% for row in batch_rows %}
+        <li><strong>{{ row.prediction }}</strong>: {{ row.text }}</li>
+      {% endfor %}
+    </ul>
 
     {% endif %}
   </body>
